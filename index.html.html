@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sofi 💜</title>
+
+<style>
+body{
+margin:0;
+font-family:'Georgia',serif;
+background:#0b0b14;
+color:white;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.screen{
+width:100%;
+text-align:center;
+padding:20px;
+}
+
+.hidden{display:none;}
+
+h1,h2,h3,h4{
+margin:10px 0;
+}
+
+/* BOTONES */
+button{
+width:80%;
+max-width:300px;
+padding:15px;
+margin:10px auto;
+display:block;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:#b58ad9;
+color:white;
+}
+
+/* SOBRE */
+.envelope{
+width:180px;
+height:110px;
+background:#b58ad9;
+margin:30px auto;
+border-radius:10px;
+position:relative;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:90px solid transparent;
+border-right:90px solid transparent;
+border-bottom:55px solid #caa5e8;
+}
+
+/* CARTA */
+.paper{
+background:white;
+color:#333;
+width:90%;
+max-width:350px;
+margin:auto;
+padding:25px;
+border-radius:18px;
+max-height:70vh;
+overflow-y:auto;
+box-shadow:0 0 20px rgba(181,138,217,0.6);
+text-align:left;
+font-size:16px;
+}
+
+/* CORAZONES */
+.heart{
+position:fixed;
+top:-10px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen1" class="screen">
+<h2>📩 Le llegó un mensaje</h2>
+<div class="envelope"></div>
+<button onclick="showOptions()">Abrir</button>
+</div>
+
+<div id="screen2" class="screen hidden">
+<h2>¿Aceptas?</h2>
+<button onclick="accepted()">Aceptas</button>
+<button onclick="notNow()">Ahorita no</button>
+</div>
+
+<div id="screen3" class="screen hidden">
+<h2>¿está segura?</h2>
+<button onclick="accepted()">Aceptas</button>
+</div>
+
+<div id="screen4" class="screen hidden">
+<div class="paper">
+<h3>Para: Sofi</h3>
+<h4>De: Duke</h4>
+
+<p>
+En el mundo del amor no soy experta,  
+mis palabras titubean,  
+pero sé que la quiero con cada latido.  
+Mi corazón la llama como un eco en la brisa  
+que siempre se reclama.
+<br><br>
+Aunque hayan kilómetros de distancia separándonos,  
+quería hacerle un detalle,  
+decirle cuánto la quiero,  
+que me importa mucho,  
+me hace sentir la persona más feliz,  
+me da paz.
+<br><br>
+Querer de lejos no es fácil,  
+pero tampoco es imposible.  
+Con usted se siente bonito,  
+real y sincero.Solo pido que...
+</p>
+
+<button onclick="nextPage()">Siguiente</button>
+</div>
+</div>
+
+<div id="screen5" class="screen hidden">
+<div class="paper">
+<p>
+Me deje quedarme,  
+permítame amarla sin condiciones,  
+sin dudas, sin pausa.
+<br><br>
+Déjeme abrazar lo que otros huyeron  
+y descubrir lo que oculta por miedo,  
+para acariciar con calma  
+esas cicatrices que aún duelen.
+<br><br>
+No vengo a prometer que no habrán días difíciles,  
+vengo a prometer que no me iré con ellos.
+<br><br>
+No quiero ser quien pase,  
+quiero quedarme.  
+Quien se gane cada espacio,  
+gesto y suspiro suyo.
+<br><br>
+Estoy dispuesta a ser suave  
+donde la vida fue dura con usted  
+y constante donde solo hubo ausencia.
+</p>
+
+<button onclick="finalHeart()">Final</button>
+</div>
+</div>
+
+<div id="screen6" class="screen hidden">
+<h1 style="color:#caa5e8;font-size:60px;">💜</h1>
+<h2>¿Me permite amarla sin límites?</h2>
+</div>
+
+<script>
+function showOptions(){
+screen1.classList.add("hidden");
+screen2.classList.remove("hidden");
+}
+
+function notNow(){
+screen2.classList.add("hidden");
+screen3.classList.remove("hidden");
+}
+
+function accepted(){
+screen2.classList.add("hidden");
+screen3.classList.add("hidden");
+screen4.classList.remove("hidden");
+hearts();
+}
+
+function nextPage(){
+screen4.classList.add("hidden");
+screen5.classList.remove("hidden");
+}
+
+function finalHeart(){
+screen5.classList.add("hidden");
+screen6.classList.remove("hidden");
+}
+
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="💜";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+h.style.opacity=Math.random();
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+</script>
+
+</body>
+</html>
